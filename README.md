@@ -62,7 +62,7 @@ The application is completely client-side and works without any external databas
 College-Rank-Explorer/
 │
 ├── assets/
-│   └── Desktop.png                 
+│   └──homepage.png                  
 │
 ├── public/
 │   └── index.html                  
