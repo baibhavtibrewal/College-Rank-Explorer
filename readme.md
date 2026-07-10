@@ -11,7 +11,7 @@ A modern, fast, and responsive **WBJEE College Rank Explorer** built with **Reac
 ## 📸 Preview
 
 > <p align="center">
-  <img src="Screenshot 2026-07-11 at 1.33.20 AM.png" width="700">
+  <img src="assets/homepage.png" width="900" alt="College Rank Explorer">
 </p>
 
 # ✨ Features
@@ -56,29 +56,36 @@ The application is completely client-side and works without any external databas
 
 ---
 
-# 📂 Project Structure
+# # 📂 Project Structure
 
 ```
-college-rank-app/
+College-Rank-Explorer/
+│
+├── assets/
+│   └── Desktop.png                 
 │
 ├── public/
-│   └── index.html
+│   └── index.html                  
 │
 ├── src/
 │   ├── components/
-│   │   ├── DataTable.jsx
-│   │   └── Slicer.jsx
+│   │   ├── DataTable.jsx           
+│   │   ├── SearchBar.jsx           
+│   │   └── Slicer.jsx              
 │   │
 │   ├── data/
-│   │   └── colleges.json
+│   │   └── colleges.json           
 │   │
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.js
-│   └── index.css
+│   ├── App.css                     
+│   ├── App.jsx                     
+│   ├── index.css                   
+│   └── index.js                    
 │
-├── package.json
-└── README.md
+├── .gitignore                      
+├── package.json                     
+├── package-lock.json               
+├── README.md                       
+└── yarn.lock                       
 ```
 
 ---
