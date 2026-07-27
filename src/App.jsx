@@ -10,6 +10,7 @@ import "./App.css";
  * The app auto-detects by fuzzy matching so you likely won't need to change these.
  */
 const SLICER_FIELDS = [
+  { key: "round",        label: "Round",         icon: "🔁" },
   { key: "institute",    label: "Institute",     icon: "🏛️" },
   { key: "program",      label: "Program",       icon: "📚" },
   { key: "seatType",     label: "Seat Type",     icon: "💺" },
