@@ -140,8 +140,6 @@ body {
 }
 
 /* ── Theme Toggle ─────────────────────────────────────── */
-/* Always pinned to the top-right corner of the header, regardless of how
-   the rest of the header stacks at smaller widths. */
 .theme-toggle {
   position: absolute;
   top: 18px;
@@ -716,7 +714,7 @@ body {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  white-space: nowrap;
+  /* NOTE: white-space: nowrap removed — was causing horizontal overflow on desktop */
 }
 
 .data-table thead {
@@ -776,6 +774,52 @@ body {
 
 thead .row-num {
   cursor: default !important;
+}
+
+/* ── Desktop table: all columns visible without horizontal scroll ── */
+@media (min-width: 1025px) {
+  .data-table {
+    table-layout: fixed;
+    white-space: normal;
+  }
+
+  .data-table th,
+  .data-table td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* Row number */
+  .data-table th:nth-child(1),
+  .data-table td:nth-child(1)  { width: 5%;  }
+  /* Rank */
+  .data-table th:nth-child(2),
+  .data-table td:nth-child(2)  { width: 7%;  }
+  /* Institute */
+  .data-table th:nth-child(3),
+  .data-table td:nth-child(3)  { width: 22%; }
+  /* Program */
+  .data-table th:nth-child(4),
+  .data-table td:nth-child(4)  { width: 22%; }
+  /* Country / Location */
+  .data-table th:nth-child(5),
+  .data-table td:nth-child(5)  { width: 11%; }
+  /* Duration */
+  .data-table th:nth-child(6),
+  .data-table td:nth-child(6)  { width: 9%;  }
+  /* Type */
+  .data-table th:nth-child(7),
+  .data-table td:nth-child(7)  { width: 10%; }
+  /* Tuition / Fee */
+  .data-table th:nth-child(8),
+  .data-table td:nth-child(8)  { width: 8%;  }
+  /* Score */
+  .data-table th:nth-child(9),
+  .data-table td:nth-child(9)  { width: 6%;  }
 }
 
 /* ── Pagination ───────────────────────────────────────── */
@@ -889,29 +933,12 @@ thead .row-num {
 }
 
 /* ── Responsive ───────────────────────────────────────── */
-/*
-   Strategy:
-   - > 1024px  : full desktop/laptop table, unchanged look.
-   - 769–1024px: tablet landscape — tighter spacing, table still classic.
-   - 641–1024px: table switches to a FIXED column-width layout where long
-                 text (Institute/Program) wraps onto multiple lines instead
-                 of forcing horizontal scroll — the whole table always fits
-                 the viewport width.
-   - ≤ 640px   : phones — a literal table can't be widened here, so each
-                 row becomes a labeled card instead (data-label driven).
-                 Nothing needs to be scrolled sideways to be read.
-   - ≤ 480 / 360px: further fluid tightening for small/very small phones.
-*/
-
-/* Tablet & small laptop */
 @media (max-width: 1024px) {
   .app-header { padding: 0 16px; }
   .main-content { padding: 16px; }
   .slicers-section { padding: 12px 16px; }
 }
 
-/* Tablet portrait / large phone: header stacks, filters become a
-   horizontally-scrollable chip strip, table wraps instead of scrolling. */
 @media (max-width: 768px) {
   .app { --header-h: 108px; }
   .app-header { padding: 10px 16px; }
@@ -933,8 +960,6 @@ thead .row-num {
   .search-bar { flex-direction: column; }
   .search-field, .rank-field { flex: 1 1 auto; min-width: 0; }
 
-  /* Filter chips scroll horizontally in one compact row instead of
-     wrapping across several lines and eating vertical space. */
   .slicers-section { padding: 10px 12px; }
   .slicers-inner { gap: 8px; }
   .filters-row { flex-wrap: wrap; gap: 8px; }
@@ -953,8 +978,6 @@ thead .row-num {
   .clear-all-btn { flex-shrink: 0; }
 
   .slicer-btn { padding: 7px 10px; font-size: 12.5px; }
-  /* Slicer dropdowns anchor to the viewport, not the triggering chip, so
-     one opened from a chip scrolled near the edge can never spill off-screen. */
   .slicer-dropdown {
     position: fixed;
     left: 12px;
@@ -973,8 +996,6 @@ thead .row-num {
   .pagination { flex-wrap: wrap; row-gap: 8px; }
 }
 
-/* Tablet-width table: fixed column widths + text wrapping so the full
-   table always fits without any horizontal scrolling. */
 @media (max-width: 1024px) and (min-width: 641px) {
   .data-table {
     table-layout: fixed;
@@ -1001,7 +1022,6 @@ thead .row-num {
   .data-table th:nth-child(9),  .data-table td:nth-child(9)  { width: 6%; }
 }
 
-/* Phone: rows become labeled cards. No table to scroll sideways at all. */
 @media (max-width: 640px) {
   .table-scroll { overflow-x: visible; }
 
@@ -1077,7 +1097,6 @@ thead .row-num {
   .table-count { font-size: 12.5px; }
 }
 
-/* Phone */
 @media (max-width: 480px) {
   .app { --header-h: 118px; }
   .brand-sub { font-size: 11px; }
@@ -1107,7 +1126,6 @@ thead .row-num {
   .app-footer { padding: 12px 16px; font-size: 11px; }
 }
 
-/* Very small phones */
 @media (max-width: 360px) {
   .app { --header-h: 128px; }
   .brand-title { font-size: 16px; }
@@ -1116,7 +1134,6 @@ thead .row-num {
   .data-table td::before { max-width: none; }
 }
 
-/* Touch devices: enlarge tap targets, drop hover-only affordances */
 @media (hover: none) and (pointer: coarse) {
   .slicer-btn, .page-btn, .clear-all-btn, .slicer-apply, .retry-btn {
     min-height: 40px;
