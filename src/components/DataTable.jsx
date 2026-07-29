@@ -69,9 +69,9 @@ export default function DataTable({ headers, rows }) {
           <tbody>
             {visible.map((row, i) => (
               <tr key={start + i} className={i % 2 === 0 ? "even" : "odd"}>
-                <td className="row-num">{start + i + 1}</td>
+                <td className="row-num" data-label="#">{start + i + 1}</td>
                 {headers.map((h) => (
-                  <td key={h} title={row[h]}>
+                  <td key={h} data-label={h} title={row[h]}>
                     {row[h] ?? ""}
                   </td>
                 ))}
